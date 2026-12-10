@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Обратная связь | Я — студентка ВШЭ</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="feedback.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Я — студентка ВШЭ</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="feedback.html" aria-current="page">Обратная связь</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap feedback-page">
+    <header class="page-intro">
+      <p class="eyebrow">Обратная связь</p>
+      <h1>Напишите мне</h1>
+      <p>Задайте вопрос об учебном плане программы «Прикладная математика», истории МИЭМ или предложите правку к сайту.</p>
+    </header>
+
+    <div class="form-layout">
+      <form class="form-card" id="feedback-form" method="post" aria-describedby="form-note">
+        <div class="form-grid">
+          <div class="field">
+            <label for="visitor-name">Ваше имя</label>
+            <input id="visitor-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="visitor-email">Электронная почта (необязательно)</label>
+            <input id="visitor-email" name="email" type="email" autocomplete="email" maxlength="254">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="feedback-topic">Тема сообщения</label>
+          <select id="feedback-topic" name="topic">
+            <option value="study">Учебный план набора 2023 года</option>
+            <option value="history">История МИЭМ</option>
+            <option value="site">Сайт</option>
+            <option value="other">Другое</option>
+          </select>
+        </div>
+
+        <fieldset class="field">
+          <legend>Вид сообщения</legend>
+          <div class="choices">
+            <label><input type="radio" name="kind" value="question" checked> Вопрос</label>
+            <label><input type="radio" name="kind" value="suggestion"> Предложение</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="feedback-message">Сообщение</label>
+          <textarea id="feedback-message" name="message" rows="6" maxlength="1500" required></textarea>
+        </div>
+
+        <div class="choices">
+          <label><input type="checkbox" name="hse-student" value="yes"> Я тоже учусь в ВШЭ</label>
+        </div>
+
+        <p class="form-note" id="form-note">Это учебная форма. Данные остаются в вашем браузере.</p>
+        <button class="button" type="submit" disabled>Отправить</button>
+        <output id="form-status" role="status" aria-live="polite"></output>
+        <noscript><p class="form-note">Для проверки формы включите JavaScript в браузере.</p></noscript>
+      </form>
+
+      <aside class="form-aside" aria-labelledby="topics-heading">
+        <h2 id="topics-heading">Что указать в сообщении</h2>
+        <p>В вопросе об учебном плане укажите название дисциплины. Если хотите уточнить факт из истории МИЭМ, укажите дату или событие и приложите ссылку на источник.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Я — студентка ВШЭ</p>
+      <p>Учебный проект по HTML и CSS</p>
+    </div>
+  </footer>
+</body>
+</html>
