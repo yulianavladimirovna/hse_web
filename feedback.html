@@ -27,7 +27,7 @@
     </header>
 
     <div class="form-layout">
-      <form class="form-card" id="feedback-form" method="post" aria-describedby="form-note">
+      <form class="form-card" id="feedback-form" action="https://form.taxi/s/uxzo1idx" method="post" aria-describedby="form-note">
         <div class="form-grid">
           <div class="field">
             <label for="visitor-name">Ваше имя</label>
@@ -42,18 +42,18 @@
         <div class="field">
           <label for="feedback-topic">Тема сообщения</label>
           <select id="feedback-topic" name="topic">
-            <option value="study">Учебный план набора 2023 года</option>
-            <option value="history">История МИЭМ</option>
-            <option value="site">Сайт</option>
-            <option value="other">Другое</option>
+            <option>Учебный план набора 2023 года</option>
+            <option>История МИЭМ</option>
+            <option>Сайт</option>
+            <option>Другое</option>
           </select>
         </div>
 
         <fieldset class="field">
           <legend>Вид сообщения</legend>
           <div class="choices">
-            <label><input type="radio" name="kind" value="question" checked> Вопрос</label>
-            <label><input type="radio" name="kind" value="suggestion"> Предложение</label>
+            <label><input type="radio" name="kind" value="Вопрос" checked> Вопрос</label>
+            <label><input type="radio" name="kind" value="Предложение"> Предложение</label>
           </div>
         </fieldset>
 
@@ -63,13 +63,14 @@
         </div>
 
         <div class="choices">
-          <label><input type="checkbox" name="hse-student" value="yes"> Я тоже учусь в ВШЭ</label>
+          <label><input type="checkbox" name="hse-student" value="Да"> Я тоже учусь в ВШЭ</label>
         </div>
 
-        <p class="form-note" id="form-note">Это учебная форма. Данные остаются в вашем браузере.</p>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+        <p class="form-note" id="form-note">Сообщение и указанный вами email будут переданы через <a href="https://form.taxi/en/privacy">Form.taxi</a> для доставки и ответа.</p>
         <button class="button" type="submit" disabled>Отправить</button>
-        <output id="form-status" role="status" aria-live="polite"></output>
-        <noscript><p class="form-note">Для проверки формы включите JavaScript в браузере.</p></noscript>
+        <output id="form-status" role="status" aria-live="polite" aria-atomic="true"></output>
+        <noscript><p class="form-note">Для отправки сообщения включите JavaScript в браузере.</p></noscript>
       </form>
 
       <aside class="form-aside" aria-labelledby="topics-heading">

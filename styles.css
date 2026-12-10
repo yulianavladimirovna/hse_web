@@ -467,6 +467,12 @@ figcaption {
   color: var(--navy);
 }
 
+.form-card output[data-state="error"] {
+  border-left-color: #9c3e24;
+  background: #fff1ed;
+  color: #752b18;
+}
+
 @media (max-width: 740px) {
   .hero,
   .form-layout,
