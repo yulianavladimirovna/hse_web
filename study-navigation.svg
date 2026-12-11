@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="40" viewBox="0 0 216 40">
+  <title>Видео, аудио и диаграммы учебного плана</title>
+  <g fill="#e8edfb" stroke="#adbae1">
+    <rect x=".5" y=".5" width="69" height="39" rx="6"/>
+    <rect x="73.5" y=".5" width="69" height="39" rx="6"/>
+    <rect x="146.5" y=".5" width="69" height="39" rx="6"/>
+  </g>
+  <g fill="#0f2d69" font-family="system-ui, sans-serif" font-size="12" font-weight="650" text-anchor="middle">
+    <text x="35" y="24">Видео</text>
+    <text x="108" y="24">Аудио</text>
+    <text x="181" y="24">Схемы</text>
+  </g>
+</svg>

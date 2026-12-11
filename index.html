@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Личная страница Юлианы Захаровой, студентки программы «Прикладная математика» в МИЭМ НИУ ВШЭ.">
   <title>Я — студентка ВШЭ</title>
+  <base target="_self">
   <link rel="stylesheet" href="styles.css">
+  <script src="study-materials.js" defer></script>
   <style>
     h1#page-title::first-letter {
       color: #b6c9ff;
@@ -118,6 +120,90 @@
         </aside>
       </div>
       <p class="source"><a href="https://www.hse.ru/dbs/education/sp_UnitedLearnPlan_24308.pdf:UnitedLearnPlan_8288120414.pdf">Учебный план ВШЭ для набора 2023 года (PDF)</a></p>
+
+      <details class="study-materials">
+        <summary>
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2"/>
+              <path d="M8 7l5 3-5 3z"/>
+            </svg>
+            Аудио, видео и диаграммы
+          </h3>
+        </summary>
+        <div class="study-materials-content">
+          <figure class="study-navigation">
+            <img src="study-navigation.svg" width="216" height="40" usemap="#study-navigation" alt="Разделы учебных материалов: видео, аудио и диаграммы">
+            <map name="study-navigation">
+              <area shape="rect" coords="0,0,70,40" href="#study-video" alt="Видео об учебном плане">
+              <area shape="rect" coords="73,0,143,40" href="#study-audio" alt="Аудиоверсия учебного плана">
+              <area shape="rect" coords="146,0,216,40" href="#study-charts" alt="Диаграммы учебного плана">
+            </map>
+            <figcaption>Выберите раздел на схеме.</figcaption>
+          </figure>
+
+          <div class="study-media-grid">
+            <section id="study-video" aria-labelledby="study-video-title">
+              <h4 id="study-video-title">Видео об учебном плане</h4>
+              <video controls preload="metadata" width="640" height="360">
+                <source src="study-video.mp4" type="video/mp4">
+                <track src="study-video.vtt" kind="captions" srclang="ru" label="Русский" default>
+                <a href="study-video.mp4">Открыть видео</a>
+              </video>
+            </section>
+            <section id="study-audio" aria-labelledby="study-audio-title">
+              <h4 id="study-audio-title">Аудиоверсия</h4>
+              <audio controls preload="metadata">
+                <source src="study-audio.m4a" type="audio/mp4">
+                <a href="study-audio.m4a">Открыть аудио</a>
+              </audio>
+            </section>
+          </div>
+
+          <hr>
+
+          <section id="study-charts" aria-labelledby="study-charts-title">
+            <h4 id="study-charts-title">Диаграммы</h4>
+            <div class="study-media-grid">
+              <section aria-labelledby="credit-year-title">
+                <h5 id="credit-year-title">По годам</h5>
+                <figure>
+                  <object data="study-credits.svg" type="image/svg+xml" width="360" height="160" aria-label="По 60 зачётных единиц на каждом из четырёх курсов">
+                    <embed src="study-credits.svg" type="image/svg+xml" width="360" height="160" title="По 60 зачётных единиц на каждом из четырёх курсов">
+                  </object>
+                  <figcaption>По 60 зачётных единиц в год, 240 за четыре года<br><a href="study-credits.svg">Открыть диаграмму отдельно</a></figcaption>
+                </figure>
+              </section>
+              <section aria-labelledby="credit-course-title">
+                <h5 id="credit-course-title">По дисциплинам</h5>
+                <canvas id="course-chart" width="640" height="260" role="img" aria-label="Первый и второй курсы: математический анализ — 11 и 4 зачётные единицы, алгоритмизация и программирование — 6 и 7" hidden>
+                  <a href="#study-title">Посмотреть значения в таблице учебного плана</a>
+                </canvas>
+                <div id="course-chart-legend" hidden>
+                  <h6>Как читать диаграмму</h6>
+                  <p>Тёмный столбец — первый курс, светлый — второй.</p>
+                </div>
+                <p><a href="#study-title">Вернуться к таблице учебного плана</a></p>
+                <button class="button" type="button" id="show-chart-notes" hidden>О зачётных единицах</button>
+                <dialog id="chart-notes" aria-labelledby="chart-notes-title">
+                  <h2 id="chart-notes-title">Что показывают зачётные единицы</h2>
+                  <p>Это мера учебной нагрузки по плану. Например, на математический анализ отводится 11 единиц на первом курсе и 4 на втором. Всего на дисциплину — 15 единиц.</p>
+                  <form method="dialog">
+                    <button class="button">Закрыть</button>
+                  </form>
+                </dialog>
+              </section>
+            </div>
+          </section>
+          <details class="legacy-markup">
+            <summary>Пример из лекции: тег &lt;param&gt;</summary>
+            <p>Этот тег передавал параметры встроенному объекту. В современном HTML он устарел.</p>
+            <pre><code>&lt;object data="example"&gt;
+  &lt;param name="mode" value="view"&gt;
+&lt;/object&gt;</code></pre>
+          </details>
+        </div>
+      </details>
     </section>
 
     <article class="section" aria-labelledby="history-title">

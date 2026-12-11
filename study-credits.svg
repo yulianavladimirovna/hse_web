@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="160" viewBox="0 0 360 160">
+  <title>Четыре года обучения по 60 зачётных единиц</title>
+  <rect width="360" height="160" rx="9" fill="#f4f6fb"/>
+  <g fill="#374b9b">
+    <rect x="34" y="44" width="50" height="77" rx="3"/>
+    <rect x="114" y="44" width="50" height="77" rx="3"/>
+    <rect x="194" y="44" width="50" height="77" rx="3"/>
+    <rect x="274" y="44" width="50" height="77" rx="3"/>
+  </g>
+  <g fill="#0f2d69" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
+    <text x="59" y="34" font-weight="700">60</text>
+    <text x="139" y="34" font-weight="700">60</text>
+    <text x="219" y="34" font-weight="700">60</text>
+    <text x="299" y="34" font-weight="700">60</text>
+    <text x="59" y="142">1-й курс</text>
+    <text x="139" y="142">2-й курс</text>
+    <text x="219" y="142">3-й курс</text>
+    <text x="299" y="142">4-й курс</text>
+  </g>
+</svg>
