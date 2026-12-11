@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Обратная связь | Я — студентка ВШЭ</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .form-aside h2 {
+      line-height: 1.2;
+    }
+
+    .form-aside summary {
+      font-weight: 650;
+    }
+  </style>
   <script src="feedback.js" defer></script>
 </head>
 <body>
@@ -13,15 +22,17 @@
     <div class="wrap header-inner">
       <a class="brand" href="index.html">Я — студентка ВШЭ</a>
       <nav class="site-nav" aria-label="Основная навигация">
-        <a href="index.html">Главная</a>
-        <a href="feedback.html" aria-current="page">Обратная связь</a>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="feedback.html" aria-current="page">Обратная связь</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
   <main id="main-content" class="wrap feedback-page">
     <header class="page-intro">
-      <p class="eyebrow">Обратная связь</p>
+      <p class="eyebrow"><span>Обратная связь</span></p>
       <h1>Напишите мне</h1>
       <p>Задайте вопрос об учебном плане программы «Прикладная математика», истории МИЭМ или предложите правку к сайту.</p>
     </header>
@@ -42,10 +53,14 @@
         <div class="field">
           <label for="feedback-topic">Тема сообщения</label>
           <select id="feedback-topic" name="topic">
-            <option>Учебный план набора 2023 года</option>
-            <option>История МИЭМ</option>
-            <option>Сайт</option>
-            <option>Другое</option>
+            <optgroup label="Учёба и институт">
+              <option>Учебный план набора 2023 года</option>
+              <option>История МИЭМ</option>
+            </optgroup>
+            <optgroup label="Другие темы">
+              <option>Сайт</option>
+              <option>Другое</option>
+            </optgroup>
           </select>
         </div>
 
@@ -66,6 +81,7 @@
           <label><input type="checkbox" name="hse-student" value="Да"> Я тоже учусь в ВШЭ</label>
         </div>
 
+        <!-- Скрытое поле Form.taxi для отсеивания автоматических отправок. -->
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
         <p class="form-note" id="form-note">Сообщение и указанный вами email будут переданы через <a href="https://form.taxi/en/privacy">Form.taxi</a> для доставки и ответа.</p>
         <button class="button" type="submit" disabled>Отправить</button>
@@ -73,9 +89,15 @@
         <noscript><p class="form-note">Для отправки сообщения включите JavaScript в браузере.</p></noscript>
       </form>
 
-      <aside class="form-aside" aria-labelledby="topics-heading">
+      <aside class="form-aside" aria-labelledby="topics-heading" style="--aside-offset: 6rem;">
         <h2 id="topics-heading">Что указать в сообщении</h2>
-        <p>В вопросе об учебном плане укажите название дисциплины. Если хотите уточнить факт из истории МИЭМ, укажите дату или событие и приложите ссылку на источник.</p>
+        <details open>
+          <summary>Учебный план и история МИЭМ</summary>
+          <ul>
+            <li>В вопросе об учебном плане укажите <em>название дисциплины</em>.</li>
+            <li>В уточнении к истории МИЭМ укажите дату или событие и приложите ссылку на источник.</li>
+          </ul>
+        </details>
       </aside>
     </div>
   </main>

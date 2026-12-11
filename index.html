@@ -6,6 +6,21 @@
   <meta name="description" content="Личная страница Юлианы Захаровой, студентки программы «Прикладная математика» в МИЭМ НИУ ВШЭ.">
   <title>Я — студентка ВШЭ</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    h1#page-title::first-letter {
+      color: #b6c9ff;
+    }
+
+    .hero-image figcaption {
+      float: right;
+      max-width: 100%;
+      font-style: italic;
+    }
+
+    .curriculum-table .year-column {
+      width: 19%;
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">К основному содержимому</a>
@@ -14,8 +29,10 @@
     <div class="wrap header-inner">
       <a class="brand" href="index.html">Я — студентка ВШЭ</a>
       <nav class="site-nav" aria-label="Основное меню">
-        <a href="index.html" aria-current="page">Главная</a>
-        <a href="feedback.html">Обратная связь</a>
+        <ul>
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="feedback.html">Обратная связь</a></li>
+        </ul>
       </nav>
     </div>
   </header>
@@ -29,7 +46,10 @@
         <a class="button" href="feedback.html">Написать мне</a>
       </div>
       <figure class="hero-image">
-        <img src="yuliana.jpg" width="1280" height="960" alt="Юлиана рядом с фотозоной выпускного МИЭМ">
+        <picture>
+          <source media="(max-width: 460px)" srcset="yuliana-small.jpg">
+          <img src="yuliana.jpg" width="1280" height="960" alt="Юлиана рядом с фотозоной выпускного МИЭМ">
+        </picture>
         <figcaption>У фотозоны выпускного МИЭМ</figcaption>
       </figure>
     </section>
@@ -40,6 +60,10 @@
         <div class="table-wrap">
           <table class="curriculum-table">
             <caption>Некоторые обязательные дисциплины набора 2023 года, в зачётных единицах</caption>
+            <colgroup>
+              <col>
+              <col span="2" class="year-column">
+            </colgroup>
             <thead>
               <tr>
                 <th scope="col">Дисциплина</th>
@@ -74,6 +98,13 @@
                 <td>6</td>
               </tr>
             </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Всего по учебному плану</th>
+                <td>60</td>
+                <td>60</td>
+              </tr>
+            </tfoot>
           </table>
         </div>
         <aside class="card" aria-labelledby="program-title">
@@ -82,23 +113,23 @@
             <dt>Учебные годы</dt>
             <dd>С 2023/24 по 2026/27</dd>
             <dt>Объём программы</dt>
-            <dd><strong>240 зачётных единиц</strong>, по 60 в год</dd>
+            <dd><strong><data value="240">240</data> зачётных единиц</strong></dd>
           </dl>
         </aside>
       </div>
       <p class="source"><a href="https://www.hse.ru/dbs/education/sp_UnitedLearnPlan_24308.pdf:UnitedLearnPlan_8288120414.pdf">Учебный план ВШЭ для набора 2023 года (PDF)</a></p>
     </section>
 
-    <section class="section" aria-labelledby="history-title">
+    <article class="section" aria-labelledby="history-title">
       <h2 id="history-title">Четыре даты из истории МИЭМ</h2>
       <ol class="history">
-        <li class="card">
+        <li class="card" style="--year-color: #284483;">
           <h3><time datetime="1962">1962</time></h3>
           <p>Основали Московский институт электронного машиностроения. Это первая расшифровка аббревиатуры МИЭМ.</p>
         </li>
-        <li class="card">
+        <li class="card" style="--year-color: #374b9b;">
           <h3><time datetime="1968">1968</time></h3>
-          <p>В МИЭМ открылась первая в СССР кафедра прикладной математики. Её возглавил математик Виктор Маслов.</p>
+          <p>В МИЭМ открылась <mark>первая в СССР кафедра прикладной математики</mark>. Её возглавил математик Виктор Маслов.</p>
         </li>
         <li class="card">
           <h3><time datetime="1993">1993</time></h3>
@@ -110,7 +141,7 @@
         </li>
       </ol>
       <p class="source"><a href="https://60.miem.hse.ru/history">История института на сайте МИЭМ</a></p>
-    </section>
+    </article>
   </main>
 
   <footer class="site-footer">

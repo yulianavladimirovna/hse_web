@@ -17,6 +17,16 @@
   box-sizing: border-box;
 }
 
+/* Элементы с hidden остаются скрытыми и при наличии правил display. */
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background-color: #b6c9ff;
+  color: var(--navy);
+}
+
 body {
   display: flex;
   flex-direction: column;
@@ -24,7 +34,9 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1rem/1.65 var(--body);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 main {
@@ -34,6 +46,12 @@ main {
 a {
   color: var(--accent);
   text-underline-offset: .22em;
+}
+
+abbr[title] {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: .15em;
 }
 
 :focus-visible {
@@ -47,8 +65,8 @@ a {
 }
 
 .skip-link {
-  position: absolute;
-  z-index: 1;
+  position: fixed;
+  z-index: 4;
   top: .75rem;
   left: .75rem;
   padding: .5rem .85rem;
@@ -61,8 +79,15 @@ a {
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
   background: var(--white);
   border-bottom: 1px solid var(--line);
+}
+
+#main-content {
+  scroll-margin-top: 6rem;
 }
 
 .header-inner,
@@ -82,13 +107,18 @@ a {
   text-decoration: none;
 }
 
-.site-nav {
+.site-nav > ul {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: .35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.site-nav a {
+.site-nav li > a {
+  display: block;
   padding: .38rem .75rem;
   border-radius: .35rem;
   color: var(--navy);
@@ -98,9 +128,13 @@ a {
 }
 
 .site-nav a:hover,
-.site-nav [aria-current="page"] {
+.site-nav a[aria-current="page"] {
   background: var(--blue-light);
   color: var(--navy);
+}
+
+.site-nav a:active {
+  background-color: #d7e1fb;
 }
 
 h1, h2, h3 {
@@ -158,6 +192,10 @@ p {
   font-size: clamp(1.05rem, 1.7vw, 1.22rem);
 }
 
+.hero-copy > p:first-of-type::first-line {
+  color: var(--white);
+}
+
 .hero h1,
 .page-intro :is(h1, .eyebrow) {
   color: inherit;
@@ -184,6 +222,7 @@ p {
 }
 
 .hero-image {
+  display: flow-root;
   margin: 0;
 }
 
@@ -296,6 +335,15 @@ figcaption {
   background: var(--white);
 }
 
+.curriculum-table tbody > tr:nth-child(even) {
+  background-color: #f0f3fa;
+}
+
+.curriculum-table tfoot {
+  background-color: var(--blue-light);
+  font-weight: 700;
+}
+
 .curriculum-table :is(td, th + th) {
   text-align: right;
   white-space: nowrap;
@@ -303,7 +351,7 @@ figcaption {
 }
 
 .table-wrap {
-  overflow: auto;
+  overflow-x: auto;
 }
 
 .history {
@@ -319,9 +367,45 @@ figcaption {
   margin: 0;
 }
 
+.history h3 {
+  position: relative;
+  padding-left: 1rem;
+  color: var(--year-color, var(--navy));
+}
+
+.history time::before {
+  position: absolute;
+  top: .36em;
+  left: 0;
+  width: .38em;
+  height: .38em;
+  border-radius: 50%;
+  background-color: currentColor;
+  content: "";
+}
+
+.history mark {
+  border-radius: .18em;
+  padding-inline: .12em;
+  background-color: var(--blue-light);
+  color: var(--navy);
+}
+
 .source {
   margin: 1rem 0 0;
   font-size: .9rem;
+}
+
+.source a:link {
+  color: var(--accent);
+}
+
+.source a:visited {
+  color: #594587;
+}
+
+.source a:hover {
+  text-decoration-thickness: .14em;
 }
 
 .site-footer {
@@ -353,6 +437,13 @@ figcaption {
   margin-bottom: 0;
 }
 
+.page-intro .eyebrow > span {
+  display: inline-block;
+  padding: .18em .65em;
+  border: 1px solid #b6c9ff;
+  border-radius: .3rem;
+}
+
 .feedback-page h1 {
   font-size: clamp(2.6rem, 6.5vw, 5rem);
 }
@@ -365,11 +456,33 @@ figcaption {
   margin-top: 2rem;
 }
 
-.form-layout aside {
+.form-layout > .form-aside {
+  position: sticky;
+  top: var(--aside-offset, 6rem);
   padding: clamp(1rem, 3vw, 1.5rem);
   border-radius: .45rem;
   background: var(--blue-light);
   color: var(--muted);
+}
+
+.form-aside summary {
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.form-aside ul {
+  margin: .55rem 0 0;
+  padding-left: 1.2rem;
+  list-style-type: square;
+  list-style-position: outside;
+}
+
+.form-aside li::marker {
+  color: var(--accent);
+}
+
+.form-aside li + li {
+  margin-top: .5rem;
 }
 
 .form-layout aside h2,
@@ -458,16 +571,18 @@ figcaption {
   margin-top: 1rem;
 }
 
-.form-card output:not(:empty) {
+output#form-status:not(:empty) {
   display: block;
   margin-top: 1rem;
   padding: .8rem 1rem;
-  border-left: 3px solid var(--accent);
+  border-left-width: 3px;
+  border-left-style: solid;
+  border-left-color: var(--accent);
   background: var(--blue-light);
   color: var(--navy);
 }
 
-.form-card output[data-state="error"] {
+output#form-status[data-state="error"] {
   border-left-color: #9c3e24;
   background: #fff1ed;
   color: #752b18;
@@ -479,9 +594,17 @@ figcaption {
   .study-notes {
     grid-template-columns: 1fr;
   }
+
+  .form-layout > .form-aside {
+    position: static;
+  }
 }
 
 @media (max-width: 460px) {
+  .site-header {
+    position: static;
+  }
+
   .wrap {
     width: calc(100% - 2rem);
   }
@@ -494,5 +617,15 @@ figcaption {
   .curriculum-table th,
   .curriculum-table td {
     padding-inline: .5rem;
+  }
+}
+
+@media print {
+  .site-header {
+    position: static;
+  }
+
+  .history time::before {
+    visibility: hidden;
   }
 }
